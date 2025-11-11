@@ -40,7 +40,11 @@ const Validator: React.FC = () => {
     setShowInvoice(false);
 
     try {
-      const res = await fetch(`http://localhost:8000/api/validate?numero=${cleaned}`);
+      const apiUrl = import.meta.env.PROD
+        ? 'https://b-boleta-datos.onrender.com'
+        : 'http://localhost:8000';
+
+        const res = await fetch(`${apiUrl}/api/validate?numero=${cleaned}`);
       if (res.ok) {
         const data = await res.json();
         setResult(data);
